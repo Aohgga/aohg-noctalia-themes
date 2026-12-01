@@ -2,7 +2,7 @@
 
 > 本项目内容（模板、脚本、文档）由 AI 生成，仅供参考和个人使用；应用前请自行审查。
 
-一组 Noctalia 用户模板：umbriel 风格的窗口按钮（GTK4 / Firefox·Zen）、Papirus 文件夹配色，以及 fcitx5 的 mellow 风格输入面板。
+一组 Noctalia 用户模板：umbriel 调色板、umbriel 风格的窗口按钮（GTK4 / Firefox·Zen）、Papirus 文件夹配色，以及 fcitx5 的 mellow 风格输入面板。
 
 ## 截图
 
@@ -11,6 +11,14 @@
 | ![umbriel + fcitx5](screenshots/umbriel-fcitx5.png) | ![libadwaita](screenshots/libadwaita.png) | ![Zen Browser](screenshots/zen-browser.png) |
 
 ## 包含
+
+### `templates/umbriel-palette/`
+
+| 文件 | 作用 |
+|---|---|
+| `umbriel.toml` | 完整的 Noctalia umbriel 调色板模板：border 固定 `#3a3a3aff`、overview 透明、title_bar 按钮用 `surface_container` 加 alpha `33`、字形用 `on_surface`；其余键仍用 Noctalia 调色板 token |
+
+Noctalia 先渲染内置模板、再渲染用户模板，所以这份输出会覆盖内置 umbriel 模板写出的 `~/.config/umbriel/noctalia.toml`。
 
 ### `templates/umbriel-gtk/`
 

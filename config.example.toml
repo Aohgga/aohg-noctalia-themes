@@ -1,6 +1,11 @@
 # Noctalia 用户模板（Umbriel 风格）
 # 合并到 ~/.config/noctalia/config.toml（或你的 home-manager 配置源）。
 
+# Umbriel 调色板（用户模板在内置模板之后渲染，覆盖内置 umbriel 的输出）
+[theme.templates.user.umbriel_palette]
+input_path  = "$XDG_CONFIG_HOME/noctalia/templates/umbriel-palette/umbriel.toml"
+output_path = "$XDG_CONFIG_HOME/umbriel/noctalia.toml"
+
 # GTK4/libadwaita 窗口按钮（SVG 字形，跟随 umbriel）
 [theme.templates.user.umbriel_gtk4]
 input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/gtk4-input.css"
