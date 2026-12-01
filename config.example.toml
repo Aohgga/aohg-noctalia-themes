@@ -1,7 +1,7 @@
 # Noctalia 用户模板（Umbriel 风格）
 # 合并到 ~/.config/noctalia/config.toml（或你的 home-manager 配置源）。
 
-# GTK4 窗口三个圆点按钮
+# GTK4/libadwaita 窗口按钮（SVG 字形，跟随 umbriel）
 [theme.templates.user.umbriel_gtk4]
 input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/gtk4-input.css"
 output_path = "$XDG_CONFIG_HOME/gtk-4.0/umbriel.css"
@@ -15,24 +15,7 @@ output_path = "$XDG_CONFIG_HOME/gtk-4.0/umbriel-extras.css"
 pre_hook    = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk4-input.sh\" > /dev/null"
 post_hook   = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk4-apply.sh\""
 
-# GTK3 窗口按钮
-[theme.templates.user.umbriel_gtk3]
-input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/gtk3-buttons-input.css"
-output_path = "$XDG_CONFIG_HOME/gtk-3.0/colors.css"
-# colors.css 触发 libcolorreload 重载，要排在 extras 之后渲染
-index       = 2
-pre_hook    = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk3-input.sh\" > /dev/null"
-post_hook   = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk3-apply.sh\""
-
-# GTK3 圆角（不含配色）
-[theme.templates.user.umbriel_gtk3_extras]
-input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/gtk3-extras-input.css"
-output_path = "$XDG_CONFIG_HOME/gtk-3.0/colors-extras.css"
-index       = 1
-pre_hook    = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk3-input.sh\" > /dev/null"
-post_hook   = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk3-apply.sh\""
-
-# Firefox / Zen userChrome 圆点按钮
+# Firefox / Zen userChrome 窗口按钮（同一套 SVG 字形）
 [theme.templates.user.umbriel_firefox_buttons]
 input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/firefox-buttons-input.css"
 output_path = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/firefox-buttons.css"

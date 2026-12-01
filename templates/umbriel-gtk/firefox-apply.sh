@@ -34,6 +34,15 @@ for profile in "${profiles[@]}"; do
         cat "$buttons_css" >"$target"
     fi
 
+    # The CSS references the button symbols relative to its own location.
+    for svg in "$cache/noctalia/umbriel-gtk"/umbriel-*.svg; do
+        [ -f "$svg" ] || continue
+        name="$(basename "$svg")"
+        if ! cmp -s "$svg" "$chrome/$name"; then
+            cat "$svg" >"$chrome/$name"
+        fi
+    done
+
     user_chrome="$chrome/userChrome.css"
     touch "$user_chrome"
     # Drop the old absolute-path import from earlier versions.

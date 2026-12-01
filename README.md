@@ -2,15 +2,13 @@
 
 > 本项目内容（模板、脚本、文档）由 AI 生成，仅供参考和个人使用；应用前请自行审查。
 
-一组 Noctalia 用户模板：umbriel 风格的窗口按钮（GTK3 / GTK4 / Firefox·Zen）、Papirus 文件夹配色，以及 fcitx5 的 mellow 风格输入面板。
+一组 Noctalia 用户模板：umbriel 风格的窗口按钮（GTK4 / Firefox·Zen）、Papirus 文件夹配色，以及 fcitx5 的 mellow 风格输入面板。
 
 ## 截图
 
-| Umbriel 窗口按钮 + fcitx5 | Zen Browser |
-|---|---|
-| ![umbriel + fcitx5](screenshots/umbriel-fcitx5.png) | ![Zen Browser](screenshots/zen-browser.png) |
-| **libadwaita（GTK4）** | **GTK3（Seahorse）** |
-| ![libadwaita](screenshots/libadwaita.png) | ![GTK3](screenshots/gtk3.png) |
+| Umbriel 窗口按钮 + fcitx5 | libadwaita（GTK4） | Zen Browser |
+|---|---|---|
+| ![umbriel + fcitx5](screenshots/umbriel-fcitx5.png) | ![libadwaita](screenshots/libadwaita.png) | ![Zen Browser](screenshots/zen-browser.png) |
 
 ## 包含
 
@@ -18,19 +16,17 @@
 
 | 文件 | 作用 |
 |---|---|
-| `gtk4-buttons.css` | GTK4/libadwaita 窗口三个圆点按钮（圆点画在 image 上） |
+| `gtk4-buttons.css` | GTK4/libadwaita 窗口按钮；字形按 umbriel 的 cairo 路径生成 SVG，常态无底板，hover/按下才出底板 |
 | `gtk4-extras.css` | GTK4 圆角覆盖：列表、卡片、菜单、toggle-group、按钮 |
-| `gtk3-buttons.css` | GTK3 窗口圆点按钮（Seahorse 等） |
-| `gtk3-extras.css` | GTK3 圆角覆盖：按钮、行、菜单 |
-| `gtk4-input.sh` / `gtk3-input.sh` | 读 umbriel `config.toml`，生成按钮尺寸/间距/圆角；extras 的圆角取自 `[appearance] corner_radius` |
-| `gtk4-apply.sh` / `gtk3-apply.sh` | 把 `umbriel.css` / `umbriel-extras.css`、`colors.css` / `colors-extras.css` import 进对应 `gtk.css` |
-| `firefox-buttons.css` | Firefox/Zen userChrome 圆点按钮，最大化时方角 |
-| `firefox-input.sh` | 读 umbriel 配置，生成 Firefox 按钮尺寸/间距 |
-| `firefox-apply.sh` | 把按钮 CSS 注入 Firefox/Zen profile 的 `userChrome.css` |
+| `gtk4-input.sh` | 读 umbriel 的 `appearance.title_bar`、`colors.title_bar` 和 `layout.client_maximize`，生成 CSS 及 6 个字形 SVG 到 `gtk-4.0/umbriel-glyphs/` |
+| `gtk4-apply.sh` | 把 `umbriel.css` / `umbriel-extras.css` import 进 `gtk-4.0/gtk.css` |
+| `firefox-buttons.css` | Firefox/Zen userChrome 窗口按钮，和 GTK4 共用同一套 SVG 字形与配色 |
+| `firefox-input.sh` | 读 umbriel 配置，生成按钮 CSS 和 6 个 SVG |
+| `firefox-apply.sh` | 把按钮 CSS 和 SVG 注入 Firefox/Zen profile 的 `chrome/` |
 
 extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 `noctalia.css`（`@define-color`）和 GTK 主题负责。
 
-**只想用窗口圆点按钮**：保留 `gtk4-buttons.css` + `gtk4-input.sh` + `gtk4-apply.sh`（GTK4）或 `gtk3-buttons.css` + `gtk3-input.sh` + `gtk3-apply.sh`（GTK3），去掉 extras 对应的条目即可。
+**只要窗口按钮**：保留 `gtk4-buttons.css` + `gtk4-input.sh` + `gtk4-apply.sh`（GTK4）或 `firefox-*` 三个文件（Firefox/Zen），去掉 config 里 extras 对应的条目即可。
 
 ### `templates/papirus-nixos/`
 
@@ -71,13 +67,6 @@ extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 
 
 4. 重启 GTK 应用（GTK 不热重载用户 CSS）、重启 Firefox/Zen（userChrome 只在启动时加载）。
 
-## GTK3 热重载
-
-Noctalia 把 GTK3 样式渲染到 `~/.config/gtk-3.0/colors.css` 和 `colors-extras.css`。KDE 的
-`libcolorreload-gtk-module`（通过 `GTK3_MODULES` 加载）监听文件变化，改配色时已经打开的 GTK3
-应用会立即变色；`gtk.css` 需要 `@import url("colors.css");` 和 `@import url("colors-extras.css");`，
-新启动的应用才能拿到同一份样式。
-
 ## 调参
 
 按钮尺寸/圆角/间距来自 `~/.config/umbriel/config.toml`：
@@ -86,8 +75,14 @@ Noctalia 把 GTK3 样式渲染到 `~/.config/gtk-3.0/colors.css` 和 `colors-ext
 - `[appearance.title_bar] height` — 标题栏高度，用于推导按钮大小
 - `[appearance.title_bar] button_size` — 按钮直径；`-1` 时按 umbriel 源码 `titleBarButtonDiameter()` 派生
 - `[appearance.title_bar] button_gap` — 按钮间距
-- `[appearance.title_bar] button_padding` — 按钮组左侧内边距
+- `[appearance.title_bar] button_padding` — 按钮组边缘内边距
 - `[appearance.title_bar] button_corner_radius` — 按钮圆角；`-1` 跟随窗口圆角
+- `[appearance.title_bar] button_glyph` — 字形显隐：`always` / `hover` / `never`
+- `[appearance.title_bar] button_glyph_size` — 字形大小；`-1` 为按钮一半
+- `[appearance.title_bar] button_glyph_stroke` — 字形笔画宽度；`-1` 为按钮的 1/12
+- `[appearance.title_bar] button_background` — 是否画底板；`button_glyph = "always"` 时常态强制透明，只有 hover/按下才出现
+- `[colors.title_bar]` — 底板色（`close` / `maximize` / `minimize`）和字形色（`*_glyph` / `*_glyph_hover`）；主 `config.toml` 优先于 include 的 `noctalia.toml`
+- `[layout] client_maximize` — `edges` 时最大化是 maximize-to-edges（按钮方角），`column` 时保留窗口圆角
 
 Papirus 模板的选色：`colors` 第一行渲染成主题 `primary` 的 hex，`apply.sh` 用 CIEDE2000 在 Papirus 固定色板里找最接近的文件夹颜色。Papirus 只有固定的一批颜色，想要精确等于主题色只能自己给 SVG 重上色。
 
