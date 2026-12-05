@@ -148,9 +148,9 @@ resolve_template() {
       base="${base%.svg}"
       case "$base" in
         folder) [[ -e "$ROOT/48x48/places/folder-$closest.svg" ]] && printf '48x48/places/folder-%%C%%.svg' ;;
-        folder-*) [[ -e "$ROOT/48x48/places/folder-$closest-${base#folder-}.svg" ]] && printf '48x48/places/folder-%%C%%-%s' "${base#folder-}" ;;
+        folder-*) [[ -e "$ROOT/48x48/places/folder-$closest-${base#folder-}.svg" ]] && printf '48x48/places/folder-%%C%%-%s.svg' "${base#folder-}" ;;
         user) [[ -e "$ROOT/48x48/places/user-$closest.svg" ]] && printf '48x48/places/user-%%C%%.svg' ;;
-        user-*) [[ -e "$ROOT/48x48/places/user-$closest-${base#user-}.svg" ]] && printf '48x48/places/user-%%C%%-%s' "${base#user-}" ;;
+        user-*) [[ -e "$ROOT/48x48/places/user-$closest-${base#user-}.svg" ]] && printf '48x48/places/user-%%C%%-%s.svg' "${base#user-}" ;;
       esac
       ;;
   esac
@@ -268,7 +268,9 @@ ensure_variant() {
         case " $SIZES " in
           *" $name "*)
             mkdir -p "$vdest/$name"
-            ln -sfn "$DEST/$name/places" "$vdest/$name/places"
+            # 该尺寸在覆盖层里没有 places（Papirus 不是每个尺寸都有）时不建链接，
+            # 否则会留下指向不存在目录的符号链接。
+            [[ -d "$DEST/$name/places" ]] && ln -sfn "$DEST/$name/places" "$vdest/$name/places"
             for sub in "$entry"/*; do
               [[ -e "$sub" || -L "$sub" ]] || continue
               subname="${sub##*/}"

@@ -6,7 +6,7 @@
 input_path  = "$XDG_CONFIG_HOME/noctalia/templates/umbriel-palette/umbriel.toml"
 output_path = "$XDG_CONFIG_HOME/umbriel/noctalia.toml"
 
-# GTK4/libadwaita 窗口按钮（SVG 字形，跟随 umbriel）
+# GTK4/libadwaita 窗口按钮（纯色圆点，跟随 umbriel）
 [theme.templates.user.umbriel_gtk4]
 input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/gtk4-input.css"
 output_path = "$XDG_CONFIG_HOME/gtk-4.0/umbriel.css"
@@ -20,7 +20,14 @@ output_path = "$XDG_CONFIG_HOME/gtk-4.0/umbriel-extras.css"
 pre_hook    = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk4-input.sh\" > /dev/null"
 post_hook   = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk4-apply.sh\""
 
-# Firefox / Zen userChrome 窗口按钮（同一套 SVG 字形）
+# GTK3 窗口按钮
+[theme.templates.user.umbriel_gtk3]
+input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/gtk3-buttons-input.css"
+output_path = "$XDG_CONFIG_HOME/gtk-3.0/colors.css"
+pre_hook    = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk3-input.sh\" > /dev/null"
+post_hook   = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk3-apply.sh\""
+
+# Firefox / Zen userChrome 窗口按钮（纯色圆点）
 [theme.templates.user.umbriel_firefox_buttons]
 input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/firefox-buttons-input.css"
 output_path = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/firefox-buttons.css"

@@ -2,7 +2,7 @@
 
 > 本项目内容（模板、脚本、文档）由 AI 生成，仅供参考和个人使用；应用前请自行审查。
 
-一组 Noctalia 用户模板：umbriel 调色板、umbriel 风格的窗口按钮（GTK4 / Firefox·Zen）、Papirus 文件夹配色，以及 fcitx5 的 mellow 风格输入面板。
+一组 Noctalia 用户模板：umbriel 调色板、umbriel 风格的窗口按钮（GTK3 / GTK4 / Firefox·Zen）、Papirus 文件夹配色，以及 fcitx5 的 mellow 风格输入面板。
 
 ## 截图
 
@@ -16,7 +16,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `umbriel.toml` | 完整的 Noctalia umbriel 调色板模板：border 固定 `#3a3a3aff`、overview 透明、title_bar 按钮用 `surface_container` 加 alpha `33`、字形用 `on_surface`；其余键仍用 Noctalia 调色板 token |
+| `umbriel.toml` | 完整的 Noctalia umbriel 调色板模板：border 固定 `#3a3a3aff`、overview 透明、title_bar 按钮用调色板 `error`/`primary`/`secondary` 实色底板，字形用对应的 `on_error`/`on_primary`/`on_secondary`；其余键仍用 Noctalia 调色板 token |
 
 Noctalia 先渲染内置模板、再渲染用户模板，所以这份输出会覆盖内置 umbriel 模板写出的 `~/.config/umbriel/noctalia.toml`。
 
@@ -24,17 +24,20 @@ Noctalia 先渲染内置模板、再渲染用户模板，所以这份输出会�
 
 | 文件 | 作用 |
 |---|---|
-| `gtk4-buttons.css` | GTK4/libadwaita 窗口按钮；字形按 umbriel 的 cairo 路径生成 SVG，常态无底板，hover/按下才出底板 |
+| `gtk4-buttons.css` | GTK4/libadwaita 窗口按钮；原生图标隐藏，只画纯色底板（颜色取 noctalia 调色板的 error/primary/secondary），尺寸/间距/圆角跟随 umbriel |
 | `gtk4-extras.css` | GTK4 圆角覆盖：列表、卡片、菜单、toggle-group、按钮 |
-| `gtk4-input.sh` | 读 umbriel 的 `appearance.title_bar`、`colors.title_bar` 和 `layout.client_maximize`，生成 CSS 及 6 个字形 SVG 到 `gtk-4.0/umbriel-glyphs/` |
+| `gtk4-input.sh` | 读 umbriel 的 `appearance.title_bar` 和 `layout.client_maximize`，把按钮尺寸、圆角、间距填进 CSS |
 | `gtk4-apply.sh` | 把 `umbriel.css` / `umbriel-extras.css` import 进 `gtk-4.0/gtk.css` |
-| `firefox-buttons.css` | Firefox/Zen userChrome 窗口按钮，和 GTK4 共用同一套 SVG 字形与配色 |
-| `firefox-input.sh` | 读 umbriel 配置，生成按钮 CSS 和 6 个 SVG |
-| `firefox-apply.sh` | 把按钮 CSS 和 SVG 注入 Firefox/Zen profile 的 `chrome/` |
+| `gtk3-buttons.css` | GTK3 窗口按钮；原生图标隐藏，只画纯色底板（颜色取 noctalia 调色板的 error/primary/secondary），尺寸/间距/圆角跟随 umbriel |
+| `gtk3-input.sh` | 读 umbriel 的 `appearance.title_bar`，把按钮尺寸、圆角、边距填进 CSS |
+| `gtk3-apply.sh` | 把 `colors.css` 的 `@import` 加进 `gtk-3.0/gtk.css` |
+| `firefox-buttons.css` | Firefox/Zen userChrome 窗口按钮；原生图标隐藏，只画纯色底板（颜色取 noctalia 调色板的 error/primary/secondary），尺寸/间距/圆角跟随 umbriel |
+| `firefox-input.sh` | 读 umbriel 的 `appearance.title_bar` 和 `layout.client_maximize`，把按钮尺寸、圆角、间距填进 CSS |
+| `firefox-apply.sh` | 把按钮 CSS 注入 Firefox/Zen profile 的 `chrome/` |
 
 extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 `noctalia.css`（`@define-color`）和 GTK 主题负责。
 
-**只要窗口按钮**：保留 `gtk4-buttons.css` + `gtk4-input.sh` + `gtk4-apply.sh`（GTK4）或 `firefox-*` 三个文件（Firefox/Zen），去掉 config 里 extras 对应的条目即可。
+**只要窗口按钮**：保留 `gtk3-buttons.css` + `gtk3-input.sh` + `gtk3-apply.sh`（GTK3）、`gtk4-buttons.css` + `gtk4-input.sh` + `gtk4-apply.sh`（GTK4）或 `firefox-*` 三个文件（Firefox/Zen），去掉 config 里 extras 对应的条目即可。
 
 ### `templates/papirus-nixos/`
 
@@ -85,11 +88,11 @@ extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 
 - `[appearance.title_bar] button_gap` — 按钮间距
 - `[appearance.title_bar] button_padding` — 按钮组边缘内边距
 - `[appearance.title_bar] button_corner_radius` — 按钮圆角；`-1` 跟随窗口圆角
-- `[appearance.title_bar] button_glyph` — 字形显隐：`always` / `hover` / `never`
-- `[appearance.title_bar] button_glyph_size` — 字形大小；`-1` 为按钮一半
-- `[appearance.title_bar] button_glyph_stroke` — 字形笔画宽度；`-1` 为按钮的 1/12
-- `[appearance.title_bar] button_background` — 是否画底板；`button_glyph = "always"` 时常态强制透明，只有 hover/按下才出现
-- `[colors.title_bar]` — 底板色（`close` / `maximize` / `minimize`）和字形色（`*_glyph` / `*_glyph_hover`）；主 `config.toml` 优先于 include 的 `noctalia.toml`
+- `[appearance.title_bar] button_glyph` — 字形显隐：`always` / `hover` / `never`（umbriel 自身窗口使用；模板不画字形）
+- `[appearance.title_bar] button_glyph_size` — 字形大小；`-1` 为按钮一半（umbriel 自身使用）
+- `[appearance.title_bar] button_glyph_stroke` — 字形笔画宽度；`-1` 为按钮的 1/12（umbriel 自身使用）
+- `[appearance.title_bar] button_background` — 是否画底板（umbriel 自身使用；模板固定画底板）
+- `[colors.title_bar]` — umbriel 的底板色（`close` / `maximize` / `minimize`）和字形色（`*_glyph` / `*_glyph_hover`）；模板配色改用 noctalia 调色板的 `error`/`primary`/`secondary`
 - `[layout] client_maximize` — `edges` 时最大化是 maximize-to-edges（按钮方角），`column` 时保留窗口圆角
 
 Papirus 模板的选色：`colors` 第一行渲染成主题 `primary` 的 hex，`apply.sh` 用 CIEDE2000 在 Papirus 固定色板里找最接近的文件夹颜色。Papirus 只有固定的一批颜色，想要精确等于主题色只能自己给 SVG 重上色。
