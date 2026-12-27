@@ -40,20 +40,35 @@ input_path  = "~/.config/noctalia/templates/papirus-nixos/colors"
 output_path = "~/.config/noctalia/templates/papirus-nixos/colors-final"
 post_hook   = "bash \"$HOME/.config/noctalia/templates/papirus-nixos/apply.sh\""
 
-# fcitx5 mellow 风格主题
-[theme.templates.user.fcitx5_mellow_conf]
-input_path  = "~/.config/noctalia/templates/fcitx5-mellow/theme.conf"
-output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow/theme.conf"
-# apply.sh 要 sed 两个 SVG 的圆角，必须等它们渲染完；index 是全局升序，
+# fcitx5 mellow 风格主题（浅色/深色两套）
+[theme.templates.user.fcitx5_mellow_light_conf]
+input_path  = "~/.config/noctalia/templates/fcitx5-mellow/theme-light.conf"
+output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow-light/theme.conf"
+# apply.sh 要调整两套主题的 SVG 圆角并重载 classicui；index 是全局升序，
 # 不设就是 0。hook_async 默认 true，这里改同步。
 index       = 3
 hook_async  = false
 post_hook   = "bash \"$HOME/.config/noctalia/templates/fcitx5-mellow/apply.sh\""
 
-[theme.templates.user.fcitx5_mellow_panel]
-input_path  = "~/.config/noctalia/templates/fcitx5-mellow/panel.svg"
-output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow/panel.svg"
+[theme.templates.user.fcitx5_mellow_dark_conf]
+input_path  = "~/.config/noctalia/templates/fcitx5-mellow/theme-dark.conf"
+output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow-dark/theme.conf"
+index       = 4
+hook_async  = false
+post_hook   = "bash \"$HOME/.config/noctalia/templates/fcitx5-mellow/apply.sh\""
 
-[theme.templates.user.fcitx5_mellow_highlight]
-input_path  = "~/.config/noctalia/templates/fcitx5-mellow/highlight.svg"
-output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow/highlight.svg"
+[theme.templates.user.fcitx5_mellow_light_panel]
+input_path  = "~/.config/noctalia/templates/fcitx5-mellow/panel-light.svg"
+output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow-light/panel.svg"
+
+[theme.templates.user.fcitx5_mellow_light_highlight]
+input_path  = "~/.config/noctalia/templates/fcitx5-mellow/highlight-light.svg"
+output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow-light/highlight.svg"
+
+[theme.templates.user.fcitx5_mellow_dark_panel]
+input_path  = "~/.config/noctalia/templates/fcitx5-mellow/panel-dark.svg"
+output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow-dark/panel.svg"
+
+[theme.templates.user.fcitx5_mellow_dark_highlight]
+input_path  = "~/.config/noctalia/templates/fcitx5-mellow/highlight-dark.svg"
+output_path = "$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow-dark/highlight.svg"

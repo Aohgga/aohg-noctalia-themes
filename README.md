@@ -2,7 +2,7 @@
 
 > 本项目内容（模板、脚本、文档）由 AI 生成，仅供参考和个人使用；应用前请自行审查。
 
-一组 Noctalia 用户模板：umbriel 调色板、umbriel 风格的窗口按钮（GTK3 / GTK4 / Firefox·Zen）、Papirus 文件夹配色，以及 fcitx5 的 mellow 风格输入面板。
+一组 Noctalia 用户模板：umbriel 调色板、umbriel 风格的窗口按钮（GTK3 / GTK4 / Firefox·Zen）、Papirus 文件夹配色，以及支持浅色/深色两套主题的 fcitx5 mellow 风格输入面板。
 
 ## 截图
 
@@ -52,9 +52,12 @@ extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 
 
 | 文件 | 作用 |
 |---|---|
-| `theme.conf` | fcitx5 输入面板/菜单配色（noctalia 调色板） |
-| `panel.svg` / `highlight.svg` | mellow 圆角面板与高亮，颜色跟随 noctalia |
-| `apply.sh` | 写入 `classicui.conf` 启用主题；按 umbriel `corner_radius` 调整圆角 |
+| `theme-light.conf` / `theme-dark.conf` | 浅色/深色 fcitx5 输入面板与菜单配色（noctalia 调色板） |
+| `panel-light.svg` / `panel-dark.svg` | 浅色/深色 mellow 圆角面板 |
+| `highlight-light.svg` / `highlight-dark.svg` | 浅色/深色高亮 |
+| `apply.sh` | 写入 `classicui.conf` 的 `Theme` / `DarkTheme` / `UseDarkTheme`，调整两套 SVG 圆角并重载 classicui |
+
+两套主题分别输出到 `$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow-light` 和 `$XDG_DATA_HOME/fcitx5/themes/noctalia-mellow-dark`，`apply.sh` 让 fcitx5 跟随明暗主题切换。
 
 ## 依赖
 
@@ -97,7 +100,7 @@ extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 
 
 Papirus 模板的选色：`colors` 第一行渲染成主题 `primary` 的 hex，`apply.sh` 用 CIEDE2000 在 Papirus 固定色板里找最接近的文件夹颜色。Papirus 只有固定的一批颜色，想要精确等于主题色只能自己给 SVG 重上色。
 
-fcitx5 圆角规则：`corner_radius` 为 0/1 时直角，否则使用 mellow 默认 9.5px。
+fcitx5 圆角规则：`apply.sh` 使用 umbriel 的 `[appearance] corner_radius`（也可作为参数传入）调整两套 SVG；模板文件默认 9.5px。
 
 ## License
 
