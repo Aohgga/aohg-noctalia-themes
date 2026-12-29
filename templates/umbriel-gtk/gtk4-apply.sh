@@ -3,10 +3,17 @@ set -euo pipefail
 
 config_dir="${XDG_CONFIG_HOME:-$HOME/.config}"
 gtk_css="$config_dir/gtk-4.0/gtk.css"
-imports=('@import url("umbriel.css");' '@import url("umbriel-extras.css");')
+imports=('@import url("umbriel.css");')
 
 mkdir -p "$(dirname "$gtk_css")"
 touch "$gtk_css"
+
+# 兼容旧版：删除已废弃的 extras import，保留窗口按钮的 umbriel.css。
+stale_import='@import url("umbriel-extras.css");'
+if grep -qxF "$stale_import" "$gtk_css"; then
+    content="$(grep -vF "$stale_import" "$gtk_css" || true)"
+    printf '%s\n' "$content" >"$gtk_css"
+fi
 
 # 不写临时文件：Noctalia 重启时会终止还在跑的 hook，mktemp 留的文件来不及被
 # trap 清掉，会在 gtk 目录里慢慢堆出 gtk.css.tmp.XXXXXX。改成就地重写。

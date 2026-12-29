@@ -2,7 +2,7 @@
 
 > 本项目内容（模板、脚本、文档）由 AI 生成，仅供参考和个人使用；应用前请自行审查。
 
-一组 Noctalia 用户模板：umbriel 调色板、umbriel 风格的窗口按钮（GTK3 / GTK4 / Firefox·Zen）、Papirus 文件夹配色，以及支持浅色/深色两套主题的 fcitx5 mellow 风格输入面板。
+一组 Noctalia 用户模板：umbriel 调色板、umbriel 风格的窗口按钮（GTK3 / GTK4 / Firefox·Zen）、Papirus / Yaru 文件夹配色，以及支持浅色/深色两套主题的 fcitx5 mellow 风格输入面板。
 
 ## 截图
 
@@ -25,9 +25,8 @@ Noctalia 先渲染内置模板、再渲染用户模板，所以这份输出会�
 | 文件 | 作用 |
 |---|---|
 | `gtk4-buttons.css` | GTK4/libadwaita 窗口按钮；原生图标隐藏，只画纯色底板（颜色取 noctalia 调色板的 error/primary/secondary），尺寸/间距/圆角跟随 umbriel |
-| `gtk4-extras.css` | GTK4 圆角覆盖：列表、卡片、菜单、toggle-group、按钮 |
 | `gtk4-input.sh` | 读 umbriel 的 `appearance.title_bar` 和 `layout.client_maximize`，把按钮尺寸、圆角、间距填进 CSS |
-| `gtk4-apply.sh` | 把 `umbriel.css` / `umbriel-extras.css` import 进 `gtk-4.0/gtk.css` |
+| `gtk4-apply.sh` | 把 `umbriel.css` import 进 `gtk-4.0/gtk.css` |
 | `gtk3-buttons.css` | GTK3 窗口按钮；原生图标隐藏，只画纯色底板（颜色取 noctalia 调色板的 error/primary/secondary），尺寸/间距/圆角跟随 umbriel |
 | `gtk3-input.sh` | 读 umbriel 的 `appearance.title_bar`，把按钮尺寸、圆角、边距填进 CSS |
 | `gtk3-apply.sh` | 把 `colors.css` 的 `@import` 加进 `gtk-3.0/gtk.css` |
@@ -35,9 +34,7 @@ Noctalia 先渲染内置模板、再渲染用户模板，所以这份输出会�
 | `firefox-input.sh` | 读 umbriel 的 `appearance.title_bar` 和 `layout.client_maximize`，把按钮尺寸、圆角、间距填进 CSS |
 | `firefox-apply.sh` | 把按钮 CSS 注入 Firefox/Zen profile 的 `chrome/` |
 
-extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 `noctalia.css`（`@define-color`）和 GTK 主题负责。
-
-**只要窗口按钮**：保留 `gtk3-buttons.css` + `gtk3-input.sh` + `gtk3-apply.sh`（GTK3）、`gtk4-buttons.css` + `gtk4-input.sh` + `gtk4-apply.sh`（GTK4）或 `firefox-*` 三个文件（Firefox/Zen），去掉 config 里 extras 对应的条目即可。
+**只要窗口按钮**：保留 `gtk3-buttons.css` + `gtk3-input.sh` + `gtk3-apply.sh`（GTK3）、`gtk4-buttons.css` + `gtk4-input.sh` + `gtk4-apply.sh`（GTK4）或 `firefox-*` 三个文件（Firefox/Zen）即可。
 
 ### `templates/papirus-nixos/`
 
@@ -47,6 +44,15 @@ extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 
 | `apply.sh` | 按渲染结果给 Papirus 建薄覆盖层（只建目录骨架和 `places` 链接），用 CIEDE2000 在 Papirus 色板里挑最接近的颜色 |
 
 需要已安装 `papirus-icon-theme`，图标主题设为 `Papirus`。脚本只接管带 `.papirus-thin-src` 标记的目录，已经存在的 Papirus 覆盖层会被跳过，不会覆盖你原来的图标。
+
+### `templates/yaru-nixos/`
+
+| 文件 | 作用 |
+|---|---|
+| `colors` | 模板输入：第一行是目标色（主题 `primary`），第二行是 `surface` |
+| `apply.sh` | 按 primary 给 `Yaru-dark` 建薄覆盖层，只重染 `places` 文件夹图标；应用和其他图标仍链接到系统 Yaru |
+
+需要已安装 `yaru-theme`（`Yaru-dark`）、Python 3 和 ImageMagick（`magick`）。图标主题设为 `Yaru-dark`。脚本只接管带 `.yaru-thin-src` 标记的 `~/.local/share/icons/Yaru-dark`，已经存在的非本模板覆盖层会被跳过，不会覆盖你原来的图标。
 
 ### `templates/fcitx5-mellow/`
 
@@ -64,8 +70,9 @@ extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 
 - noctalia（提供模板引擎和调色板）
 - umbriel（提供 `[appearance] corner_radius` 和 `[appearance.title_bar]` 的按钮参数）
 - Papirus 模板额外需要 NixOS 和 `papirus-icon-theme`
+- Yaru 模板额外需要 NixOS、`yaru-theme`、Python 3 和 ImageMagick（`magick`）
 
-`umbriel-gtk` 和 `fcitx5-mellow` 只依赖 noctalia 和 umbriel，任何发行版都能用。`papirus-nixos` 是 NixOS 定制版：`apply.sh` 会额外搜索 `/run/current-system/sw/share`、`~/.nix-profile/share`、`/etc/profiles/per-user` 这些 NixOS 路径。其他发行版想要 Papirus 文件夹配色，用 noctalia 的社区模板即可。
+`umbriel-gtk` 和 `fcitx5-mellow` 只依赖 noctalia 和 umbriel，任何发行版都能用。`papirus-nixos` 和 `yaru-nixos` 是 NixOS 定制版：`apply.sh` 会额外搜索 `/run/current-system/sw/share`、`~/.nix-profile/share`、`/etc/profiles/per-user` 这些 NixOS 路径。其他发行版想要 Papirus/Yaru 文件夹配色，用 noctalia 的社区模板即可。
 
 ## 安装
 
@@ -85,7 +92,7 @@ extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 
 
 按钮尺寸/圆角/间距来自 `~/.config/umbriel/config.toml`：
 
-- `[appearance] corner_radius` — 窗口圆角，同时是 extras 里列表/菜单/按钮圆角的来源
+- `[appearance] corner_radius` — 窗口圆角；按钮圆角为 `-1` 时也使用它
 - `[appearance.title_bar] height` — 标题栏高度，用于推导按钮大小
 - `[appearance.title_bar] button_size` — 按钮直径；`-1` 时按 umbriel 源码 `titleBarButtonDiameter()` 派生
 - `[appearance.title_bar] button_gap` — 按钮间距
@@ -99,6 +106,8 @@ extras 只改圆角，不设置任何颜色 —— 配色由 noctalia 生成的 
 - `[layout] client_maximize` — `edges` 时最大化是 maximize-to-edges（按钮方角），`column` 时保留窗口圆角
 
 Papirus 模板的选色：`colors` 第一行渲染成主题 `primary` 的 hex，`apply.sh` 用 CIEDE2000 在 Papirus 固定色板里找最接近的文件夹颜色。Papirus 只有固定的一批颜色，想要精确等于主题色只能自己给 SVG 重上色。
+
+Yaru 模板的选色：`colors` 第一行渲染成主题 `primary` 的 hex，`apply.sh` 以 Yaru 默认文件夹橙色为基准调整文件夹 PNG 的亮度、饱和度和色调。
 
 fcitx5 圆角规则：`apply.sh` 使用 umbriel 的 `[appearance] corner_radius`（也可作为参数传入）调整两套 SVG；模板文件默认 9.5px。
 

@@ -4,7 +4,6 @@
  *
  * 这里只处理窗口按钮（三个圆点），标题栏其他部分保持 libadwaita 默认样式。
  * 按钮尺寸/圆角/间距由 gtk4-input.sh 从 Umbriel 配置的 [appearance.title_bar] 读取后填入。
- * 其他样式（hover、菜单、列表等）见 gtk4-extras.css。
  */
 
 windowcontrols:not(.empty) {
@@ -85,4 +84,3 @@ windowcontrols > button:active,
 windowcontrols > button:checked {
   outline: none;
 }
-

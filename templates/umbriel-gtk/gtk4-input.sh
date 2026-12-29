@@ -91,11 +91,4 @@ sed \
     -e "s/__UMBRIEL_MAXIMIZED_RADIUS__/${maximized_radius}/g" \
     "$template" > "$input_file"
 
-extras_template="$config_home/noctalia/templates/umbriel-gtk/gtk4-extras.css"
-if [ -f "$extras_template" ]; then
-    sed \
-        -e "s/__UMBRIEL_CORNER_RADIUS__/${corner_radius}/g" \
-        "$extras_template" > "$(dirname "$input_file")/gtk4-extras-input.css"
-fi
-
 printf '%s\n' "$input_file"

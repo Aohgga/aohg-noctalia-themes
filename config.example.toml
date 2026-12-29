@@ -13,13 +13,6 @@ output_path = "$XDG_CONFIG_HOME/gtk-4.0/umbriel.css"
 pre_hook    = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk4-input.sh\" > /dev/null"
 post_hook   = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk4-apply.sh\""
 
-# GTK4 圆角（列表、菜单、toggle-group、按钮等，不含配色）
-[theme.templates.user.umbriel_gtk4_extras]
-input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/gtk4-extras-input.css"
-output_path = "$XDG_CONFIG_HOME/gtk-4.0/umbriel-extras.css"
-pre_hook    = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk4-input.sh\" > /dev/null"
-post_hook   = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/gtk4-apply.sh\""
-
 # GTK3 窗口按钮
 [theme.templates.user.umbriel_gtk3]
 input_path  = "$XDG_CACHE_HOME/noctalia/umbriel-gtk/gtk3-buttons-input.css"
@@ -39,6 +32,12 @@ post_hook   = "bash \"$HOME/.config/noctalia/templates/umbriel-gtk/firefox-apply
 input_path  = "~/.config/noctalia/templates/papirus-nixos/colors"
 output_path = "~/.config/noctalia/templates/papirus-nixos/colors-final"
 post_hook   = "bash \"$HOME/.config/noctalia/templates/papirus-nixos/apply.sh\""
+
+# Yaru 文件夹配色（NixOS）
+[theme.templates.user.yaru_nixos]
+input_path  = "~/.config/noctalia/templates/yaru-nixos/colors"
+output_path = "~/.config/noctalia/templates/yaru-nixos/colors-final"
+post_hook   = "bash \"$HOME/.config/noctalia/templates/yaru-nixos/apply.sh\""
 
 # fcitx5 mellow 风格主题（浅色/深色两套）
 [theme.templates.user.fcitx5_mellow_light_conf]
